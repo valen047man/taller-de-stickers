@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller de stickers</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17140f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icono-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stickers">
+
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Anton&family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<nav class="topbar" aria-label="Secciones"><a class="brand" href="#inicio">Taller de <i>stickers</i></a><div class="links"><a href="#inicio">Inicio</a><a href="#lab">Crear con IA</a><a href="#estudio">Estudio</a><a href="#libre">Lienzo</a><a href="#vector">Vectorizar</a><a href="#catalogo">Catálogo</a><a href="#imprimir">Imprimir</a></div><button class="tag" id="installBtn" type="button">Instalar app</button></nav>
+<header class="band view" id="inicio">
+<div class="herogrid">
+<div class="herotext"><div class="tblocks" aria-label="Taller de stickers"><span class="tb t1">Taller</span><span class="tb t2">de</span><span class="tb t3">Stickers</span>
+<svg class="swoosh" viewBox="0 0 400 70" aria-hidden="true"><path d="M8 44 C 70 10, 120 70, 190 36 S 300 8, 392 30" fill="none" stroke="#c8f031" stroke-width="16" stroke-linecap="round" opacity=".95"/></svg>
+<span class="note1 hand" aria-hidden="true">hecho con tus fotos ✦</span></div>
+<h1 class="sr-only">Taller de stickers</h1>
+<p class="sub">Sube una foto, recorta a quien quieras y conviértela en sticker de imprenta: etiqueta de vinilo, silueta troquelada, pase VIP, collage… o deja que la IA invente uno.</p>
+<div class="row" style="margin-top:20px"><a class="btn go" href="#estudio">Empezar con un diseño</a><a class="btn" href="#libre">Crear desde cero</a></div>
+<div class="refcard"><img id="refThumb" alt="Tu foto de referencia"><div><b>Tu foto de referencia</b><small>Se usa en todas las vistas previas. Solo la ves tú, en este navegador.</small><div class="row" style="margin-top:6px"><label class="btn" for="refFile" style="cursor:pointer">Cambiar foto</label><button class="btn" id="refClear" type="button" hidden>Quitar</button></div></div><input id="refFile" type="file" accept="image/*" hidden></div>
+<ul class="facts"><li><b>28</b> tipos de sticker</li><li><b>300 ppp</b> con sangrado</li><li><b>PDF</b> con corte vectorial</li></ul>
+<svg class="doodle" viewBox="0 0 160 90" style="width:150px;right:-60px;top:250px" aria-hidden="true"><path d="M6 70 C 40 80, 90 70, 120 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M104 28 L122 26 L118 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="0" y="62" font-family="Caveat" font-weight="700" font-size="24" fill="currentColor">¡arrástralos!</text></svg>
+</div>
+<div class="herostack" id="heroStack" aria-hidden="true"><span class="st"><canvas width="520" height="520"></canvas></span><span class="st"><canvas width="520" height="520"></canvas></span><span class="st"><canvas width="520" height="520"></canvas></span><span class="st"><canvas width="520" height="520"></canvas></span></div>
+</div>
+<div class="desk"><h2>¿Qué hacemos hoy?</h2><div class="cards4"><a class="ecard" href="#lab"><svg class="ill" viewBox="0 0 84 84" aria-hidden="true"><path d="M42 8l6 22 22 6-22 6-6 22-6-22-22-6 22-6z" fill="#ff5a1f"/><circle cx="66" cy="16" r="5" fill="#c8f031"/><circle cx="16" cy="66" r="4" fill="#2f5bff"/></svg><h3><span class="brush y">Crear con IA</span></h3><p>Escribe una idea o tira los dados: Claude dibuja el sticker en vector.</p><span class="go">Entrar →</span></a><a class="ecard" href="#estudio"><svg class="ill" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="#17140f"/><circle cx="42" cy="42" r="14" fill="#ff5a1f"/><circle cx="42" cy="42" r="2.5" fill="#fff"/></svg><h3><span class="brush b">Usar un diseño</span></h3><p>Etiqueta de vinilo, pase VIP, licencia de DJ… pones tu foto y ajustas.</p><span class="go">Entrar →</span></a><a class="ecard" href="#libre"><svg class="ill" viewBox="0 0 84 84" aria-hidden="true"><path d="M14 62 C 24 20, 50 70, 70 22" fill="none" stroke="#141213" stroke-width="6" stroke-linecap="round"/><rect x="40" y="44" width="30" height="26" rx="4" fill="#c8f031" transform="rotate(-10 55 57)"/></svg><h3><span class="brush g">Lienzo libre</span></h3><p>Recorta personas u objetos y arma collages y stickers a tu manera.</p><span class="go">Entrar →</span></a><a class="ecard" href="#imprimir"><svg class="ill" viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="16" width="56" height="52" rx="6" fill="#fff" stroke="#141213" stroke-width="3"/><circle cx="32" cy="34" r="9" fill="#ff5a1f"/><circle cx="54" cy="34" r="9" fill="#2f5bff"/><circle cx="32" cy="54" r="9" fill="#c8f031"/><circle cx="54" cy="54" r="9" fill="#ff5a1f"/></svg><h3><span class="brush p">Imprimir</span></h3><p>Muchas fotos a la vez y hojas PDF con línea de corte para la imprenta.</p><span class="go">Entrar →</span></a></div></div>
+<div class="hero" style="margin-top:36px"><h2 class="big" style="font-size:clamp(26px,3vw,34px)">Diseños listos <span class="brush y">con tu foto</span></h2><div class="nav"><button class="btn" type="button" id="prev" aria-label="Diseños anteriores">←</button><button class="btn" type="button" id="next" aria-label="Más diseños">→</button></div></div>
+<div class="strip" id="strip" aria-label="Diseños listos"></div>
+</header>
+
+<section class="band view" id="lab" hidden>
+<div class="hero"><div><p class="kick">Laboratorio</p><h2 class="big">Crea stickers <span class="brush y">con IA</span></h2><p class="sub">Escribe una idea, mezcla conceptos imposibles o deja que el azar decida. Claude dibuja cada sticker en vector (SVG) con contorno troquelado, y siempre te da tres interpretaciones inesperadas.</p></div></div>
+<div class="tabs" role="tablist" id="labTabs" style="margin-top:16px"><button role="tab" aria-selected="true" data-p="lText">Crear con IA</button><button role="tab" aria-selected="false" data-p="lRand">Sorpréndeme</button><button role="tab" aria-selected="false" data-p="lFuse">Fusionar ideas</button><button role="tab" aria-selected="false" data-p="lDir">Director de arte</button></div>
+<div class="labgrid">
+<div>
+<section class="pane" id="lText"><label for="lIdea">Describe tu sticker<textarea id="lIdea" rows="3" placeholder="Un gato conduciendo una moto vintage, ilustración editorial noventera, colores saturados, estética punk">Una consola de DJ con alas de mariposa, estética Y2K cromada, contorno troquelado</textarea></label></section>
+<section class="pane" id="lRand" hidden><p class="note">Combina al azar tema, concepto, estilo, paleta, técnica y acabado. Cada tirada es distinta.</p><div class="dice" id="dice"></div><div class="row"><button class="btn" id="reroll" type="button">Otra combinación</button></div></section>
+<section class="pane" id="lFuse" hidden><p class="note">Escribe de 2 a 5 conceptos que no tengan nada que ver. Claude los fusiona en una sola pieza.</p><div class="grid2" id="fuseIn"><input type="text" value="Cámara fotográfica" aria-label="Concepto 1"><input type="text" value="Medusa" aria-label="Concepto 2"><input type="text" value="Máquina expendedora" aria-label="Concepto 3"><input type="text" value="" placeholder="Concepto 4 (opcional)" aria-label="Concepto 4"><input type="text" value="" placeholder="Concepto 5 (opcional)" aria-label="Concepto 5"></div></section>
+<section class="pane" id="lDir" hidden><p class="note">Claude mira el sticker que tienes en el Estudio (o en el Editor libre) y te da recomendaciones como director de arte. Tú decides qué aplicar.</p><div class="row"><select id="dirSrc" style="width:auto"><option value="studio">Sticker del Estudio</option><option value="free">Lienzo</option></select><button class="btn go" id="dirGo" type="button">Analizar diseño</button></div><div class="dirOut" id="dirOut"></div></section>
+<div id="labOpts"><h3>Estilo visual</h3><div class="chips mini" id="lStyles"></div><h3>Técnica</h3><div class="chips mini" id="lTech"></div>
+<div class="grid2" style="margin-top:10px"><label for="lPal">Paleta<select id="lPal"></select></label><label for="lTxt">Texto dentro del sticker (opcional)<input id="lTxt" type="text" placeholder="CLUB DE STICKERS"></label></div>
+<div class="row"><button class="btn go" id="labGo" type="button">Crear 4 stickers</button><button class="btn" id="labStop" type="button" hidden>Detener</button></div></div>
+<p class="msg" id="msg7" role="status"></p>
+</div>
+<div class="labres" id="labRes"><p class="note" style="color:#cfe3d8;margin:auto;text-align:center">Aquí aparecen tus stickers: la idea tal cual y tres happy accidents.</p></div>
+</div>
+</section>
+
+<main class="band view" id="estudio" hidden><div class="viewhead"><h2 class="big">El <span class="brush b">estudio</span></h2><p class="sub" style="margin:0">Elige diseño, ajusta foto y textos, y exporta.</p></div>
+<div class="wrap">
+<div class="matbox">
+<div class="mat"><canvas id="main" width="1000" height="1000" aria-label="Vista previa del sticker"></canvas>
+<div class="matinfo"><span id="info"></span><span id="sampleNote">Foto de ejemplo: sube la tuya en Foto</span></div></div>
+<div class="viewbar"><div class="seg" role="group" aria-label="Vista"><button type="button" data-v="plancha" aria-pressed="true">Plancha</button><button type="button" data-v="vinilo" aria-pressed="false">Sobre vinilo</button></div>
+<label class="inl"><input type="checkbox" id="guides"> Guías de corte</label><label class="inl" for="finish">Acabado <select id="finish" style="width:auto;min-height:40px"><option value="mate">Mate</option><option value="gloss">Brillante</option><option value="holo">Holográfico</option></select></label></div>
+<div class="txtbox"><h3>Textos del sticker <small>(déjalo vacío para quitarlo)</small></h3>
+<div class="grid2">
+<label for="tTop">Texto de arriba (alrededor)<input id="tTop" type="text"></label>
+<label for="tBot">Texto de abajo (alrededor)<input id="tBot" type="text"></label>
+<label for="tSide">Texto izquierdo (la “A”)<input id="tSide" type="text"></label>
+<label for="tNum">Texto derecho (el “001”)<input id="tNum" type="text"></label>
+<label for="tName">Nombre<input id="tName" type="text"></label>
+<div class="row" style="align-self:end;margin:0"><button class="btn" id="clearTxt" type="button">Quitar todos los textos</button></div>
+</div></div>
+<div class="viewbar" id="vinOpts" hidden><label style="flex:1">Vinilo acrílico de los premios: Ø 12 cm (tamaño CD), 1,5 mm<span class="lr">Zona libre del centro (sin surcos)<output id="oFree">5 cm</output></span><input id="free" type="range" min="2" max="8" step="0.5" value="5"></label></div>
+</div>
+
+<div>
+<div class="tabs" role="tablist" id="stTabs"><button role="tab" aria-selected="true" data-p="pFoto">Foto</button><button role="tab" aria-selected="false" data-p="pDis">Diseño</button><button role="tab" aria-selected="false" data-p="pTxt">Texto</button><button role="tab" aria-selected="false" data-p="pCol">Color</button><button role="tab" aria-selected="false" data-p="pExp">Exportar</button></div>
+
+<section class="pane" id="pFoto">
+<div class="drop" id="drop" tabindex="0" role="button"><b>Toca o arrastra la foto aquí</b><small>JPG o PNG. Los PNG recortados mantienen su transparencia.</small></div>
+<label class="inl"><input type="checkbox" id="rememberRef" checked> Usarla como mi foto de referencia en toda la app</label>
+<input id="file" type="file" accept="image/*" hidden>
+<h3>Encuadre</h3><p class="note" style="margin-top:-4px">Arrastra la foto con el mouse o el dedo (también en la vista de vinilo). Rueda o pellizco: zoom. Shift + rueda o girar con dos dedos: rotación. Flechas del teclado: mover fino. Doble clic: centrar.</p>
+<div class="grid2">
+<label><span class="lr">Zoom<output id="oZoom">100 %</output></span><input id="zoom" type="range" min="20" max="600" step="1" value="100"></label>
+<label><span class="lr">Rotación<output id="oRot">0°</output></span><input id="rot" type="range" min="-180" max="180" step="1" value="0"></label>
+<label><span class="lr">Mover horizontal<output id="oX">0 %</output></span><input id="px" type="range" min="-250" max="250" step="0.5" value="0"></label>
+<label><span class="lr">Mover vertical<output id="oY">0 %</output></span><input id="py" type="range" min="-250" max="250" step="0.5" value="0"></label>
+</div>
+<div class="row"><button class="btn" id="center" type="button">Centrar</button><button class="btn" id="flip" type="button">Voltear espejo</button><button class="btn" id="fitTop" type="button">Cara arriba</button></div>
+</section>
+
+<section class="pane" id="pDis" hidden>
+<h3>Forma</h3><div class="chips" id="shapes"></div>
+<h3>Borde de troquel</h3>
+<div class="grid2"><label><span class="lr">Grosor<output id="oBd">0</output></span><input id="bd" type="range" min="0" max="8" step="0.5" value="0"></label>
+<label for="bcSel">Color del borde<select id="bcSel"><option value="w">Blanco</option><option value="k">Negro</option><option value="a">Color acento</option></select></label></div>
+<p class="note">En 0 el sticker va sin borde. Las siluetas usan este grosor alrededor de la persona.</p>
+<h3>Estilo</h3><div class="cat" id="cat"></div>
+</section>
+
+<section class="pane" id="pTxt" hidden>
+<p class="note">Los textos se escriben debajo de la vista previa. Aquí ajustas cómo se ven.</p>
+<h3>Texto alrededor</h3>
+<div class="grid2">
+<label for="tf">Fuente<select id="tf"><option value="500|Montserrat">Montserrat</option><option value="600|&quot;Inter Tight&quot;">Inter Tight</option><option value="400|&quot;Instrument Serif&quot;">Instrument Serif</option><option value="400|&quot;Archivo Black&quot;">Archivo Black</option><option value="700|&quot;Space Grotesk&quot;">Space Grotesk</option></select></label>
+<label for="tcase">Mayúsculas<select id="tcase"><option value="up">TODO EN MAYÚSCULA</option><option value="as">Como lo escribí</option></select></label>
+<label><span class="lr">Tamaño<output id="oTs">100 %</output></span><input id="ts" type="range" min="50" max="220" value="100"></label>
+<label><span class="lr">Espaciado entre letras<output id="oTk">100 %</output></span><input id="tk" type="range" min="0" max="350" value="100"></label>
+<label><span class="lr">Distancia al borde<output id="oTr">0</output></span><input id="tr" type="range" min="-60" max="60" value="0"></label>
+<label class="inl" style="align-self:end"><input type="checkbox" id="rings" checked> Mostrar anillos</label>
+</div>
+<h3>Nombre</h3>
+<div class="grid2">
+<label for="nf">Fuente<select id="nf"><option value="i400|&quot;Instrument Serif&quot;">Instrument Serif cursiva</option><option value="700|&quot;Inter Tight&quot;">Inter Tight negrita</option><option value="400|&quot;Archivo Black&quot;">Archivo Black</option><option value="600|Montserrat">Montserrat</option></select></label>
+<label><span class="lr">Tamaño<output id="oNs">100 %</output></span><input id="ns" type="range" min="0" max="220" value="100"></label>
+<label><span class="lr">Altura<output id="oNy">0</output></span><input id="ny" type="range" min="-40" max="20" value="0"></label>
+</div>
+<p class="note">Tamaño del nombre en 0 % lo oculta.</p>
+</section>
+
+<section class="pane" id="pCol" hidden>
+<div class="grid2">
+<label for="cA">Acento<input id="cA" type="color"></label>
+<label for="cB">Aro / sombra<input id="cB" type="color"></label>
+<label for="tc">Color del texto<input id="tc" type="color"></label>
+</div>
+<h3>Paletas rápidas</h3><div class="chips" id="pals"></div>
+</section>
+
+<section class="pane" id="pExp" hidden>
+<div class="grid2">
+<label for="size">Tamaño<select id="size"><option value="4">4 cm · centro del vinilo acrílico</option><option value="4.5" selected>4,5 cm · centro del vinilo acrílico</option><option value="5">5 cm · pequeño</option><option value="7.5">7,5 cm · mediano</option><option value="9">9 cm · etiqueta vinilo 7"</option><option value="10">10 cm · etiqueta vinilo 12"</option><option value="custom">Personalizado…</option></select></label>
+<label for="cm" id="cmL" hidden>Ancho (cm)<input id="cm" type="number" min="2" max="40" step="0.5" value="10"></label>
+</div>
+<div class="row"><button class="btn go" id="dl" type="button">Descargar PNG 300 ppp</button><button class="btn" id="toLz" type="button">Llevar al lienzo</button><button class="btn" id="toPr" type="button">Agregar a imprimir</button></div>
+<p class="msg" id="msg" role="status"></p>
+<div id="fallback"><p class="note">Mantén presionada la imagen (o clic derecho) y elige “Guardar imagen”:</p><img id="fbImg" alt="Sticker para guardar"></div>
+<h3>Revisión antes de imprimir</h3><ul class="checks2" id="preflight"></ul>
+<h3>Hoja PDF para imprenta</h3>
+<div class="grid2">
+<label for="sheet">Tamaño de hoja<select id="sheetSize"><option value="215.9x279.4">Carta</option><option value="210x297">A4</option><option value="279.4x431.8">Doble carta</option><option value="330x480">Tabloide (33 × 48 cm)</option><option value="300x1000">Rollo 30 cm × 1 m</option></select></label>
+<label for="gap">Separación entre stickers (mm)<input id="gap" type="number" min="2" max="20" step="1" value="4"></label>
+<label for="copies">Copias de este sticker<input id="copies" type="number" min="1" max="500" step="1" value="12"></label>
+<label class="inl" style="align-self:end"><input type="checkbox" id="bleed" checked> Sangrado 2 mm</label>
+</div>
+<div class="row"><button class="btn go" id="pdf1" type="button">PDF con este sticker</button></div>
+<p class="msg" id="msg3" role="status"></p>
+<p class="note">Pide vinilo con corte por la forma. En el PDF la línea de corte va en vector color magenta: dile a la imprenta que es la línea “CutContour”. Lo de afuera queda transparente. Las guías de corte no salen en el archivo.</p>
+</section>
+</div>
+</div>
+</main>
+
+<section class="band view" id="libre" hidden>
+<div class="secthead"><h2 class="big">Lienzo <span class="brush g">libre</span></h2><span class="tagc" style="background:var(--lime)">Canva × Shuffles</span></div>
+<p class="sub">Recorta personas y objetos de tus fotos, guárdalos en tu biblioteca y arma collages y stickers con capas, textos, etiquetas y plantillas. Toca un elemento para editarlo.</p>
+<div class="studio">
+<nav class="rail" id="rail" aria-label="Herramientas del lienzo">
+<button type="button" data-p="pPlant" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Plantillas</button>
+<button type="button" data-p="pSubir" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Subir</button>
+<button type="button" data-p="pRec" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3l12 18M18 3L6 21"/><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/></svg>Recortar</button>
+<button type="button" data-p="pBib" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4l6 2-4 14-6-2z"/></svg>Biblioteca</button>
+<button type="button" data-p="pTexto" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v15"/></svg>Texto</button>
+<button type="button" data-p="pElem" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16.5 6.5 20 8 13.5l-5-4 6.5-.5z"/></svg>Elementos</button>
+<button type="button" data-p="pFondo" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>Fondo</button>
+<button type="button" data-p="pCapas" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Capas</button>
+<button type="button" data-p="pGuardar" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Guardar</button>
+</nav>
+<div class="side">
+<section class="pane" id="pPlant"><h3>Plantillas</h3><p class="note">Usan los recortes que tengas en el lienzo (o la foto de ejemplo).</p><div class="tplL" id="tplL"></div>
+<h3>Formato del lienzo</h3><div class="chips mini" id="ratios"></div></section>
+<section class="pane" id="pSubir" hidden><div class="drop" id="edDrop" tabindex="0" role="button"><b>Subir fotos</b><small>Una o varias. Cada una entra como capa.</small></div><input id="edFile" type="file" accept="image/*" multiple hidden><p class="note" style="margin-top:10px">Después ve a Recortar para sacar solo la persona u objeto.</p></section>
+<section class="pane" id="pRec" hidden>
+<div class="smart"><h3>Recorte inteligente</h3><p class="note">Trabaja sobre la foto seleccionada. Arrastra un rectángulo alrededor de la persona u objeto.</p>
+<div class="row"><button class="btn go" id="rectMode" type="button">Marcar con recuadro</button><button class="btn" id="recalc" type="button">Recalcular</button></div>
+<div class="row"><button class="btn" id="keepMode" type="button">Pintar conservar</button><button class="btn" id="dropMode" type="button">Pintar quitar</button></div>
+<label class="inl"><input type="checkbox" id="useCV" checked> Recorte con IA (GrabCut); si no carga, usa color</label><p class="msg" id="msg6" role="status"></p></div>
+<h3>Ajuste a mano</h3><div class="seg" role="group" id="edModes"><button type="button" data-m="mover" aria-pressed="true">Mover</button><button type="button" data-m="borrar" aria-pressed="false">Borrar</button><button type="button" data-m="restaurar" aria-pressed="false">Restaurar</button><button type="button" data-m="varita" aria-pressed="false">Varita</button></div>
+<div class="grid2" style="margin-top:10px"><label><span class="lr">Pincel<output id="oBr">40</output></span><input id="br" type="range" min="5" max="150" value="40"></label><label><span class="lr">Tolerancia<output id="oTol">28</output></span><input id="tol" type="range" min="5" max="120" value="28"></label></div>
+<div class="row"><button class="btn" id="autoBg" type="button">Fondo liso automático</button><button class="btn" id="edUndo" type="button">Deshacer</button><button class="btn" id="edReset" type="button">Foto original</button></div>
+<div class="row"><button class="btn go" id="toLib" type="button">Guardar recorte en biblioteca</button></div></section>
+<section class="pane" id="pBib" hidden><h3>Mis recortes</h3><p class="note">Toca uno para ponerlo en el lienzo. Puedes usarlo varias veces.</p><div class="libgrid" id="libGrid"><p class="note">Aún no tienes recortes guardados.</p></div></section>
+<section class="pane" id="pTexto" hidden>
+<label for="eTxt">Texto<input id="eTxt" type="text" value="TU NOMBRE AQUÍ"></label>
+<div class="grid2" style="margin-top:10px"><label for="eFont">Fuente<select id="eFont"><option value="400|Anton">Anton (condensada)</option><option value="400|&quot;Archivo Black&quot;">Archivo Black</option><option value="i400|&quot;Instrument Serif&quot;">Instrument Serif cursiva</option><option value="700|&quot;Inter Tight&quot;">Inter Tight negrita</option><option value="700|&quot;Space Grotesk&quot;">Space Grotesk</option><option value="600|Montserrat">Montserrat</option></select></label>
+<label for="eTc">Color<input id="eTc" type="color" value="#111111"></label><label for="eTs">Contorno / fondo<input id="eTs" type="color" value="#d7ff1f"></label></div>
+<div class="row"><button class="btn go" id="addLabel" type="button">Etiqueta en bloque</button><button class="btn" id="addTxt" type="button">Texto con contorno</button><button class="btn" id="addArc" type="button">Texto en arco</button></div></section>
+<section class="pane" id="pElem" hidden><h3>Formas y gráficos</h3><div class="chips mini" id="decos"></div><label for="eDc" style="margin-top:10px;max-width:220px">Color<input id="eDc" type="color" value="#2448ff"></label>
+<h3>Paleta rápida</h3><div class="swatches" id="sw"></div></section>
+<section class="pane" id="pFondo" hidden><div class="grid2">
+<label for="bgShape">Fondo<select id="bgShape"><option value="none">Sin fondo (troquel por silueta)</option><option value="full">Lleno (todo el lienzo)</option><option value="circle">Círculo</option><option value="square">Cuadrado redondeado</option><option value="burst">Estallido</option><option value="scallop">Sello ondulado</option><option value="heart">Corazón</option></select></label>
+<label for="bgCol">Color del fondo<input id="bgCol" type="color" value="#111111"></label>
+<label><span class="lr">Borde de troquel general<output id="oEb">3</output></span><input id="eBd" type="range" min="0" max="8" step="0.5" value="3"></label>
+<label for="eBc">Color del borde<input id="eBc" type="color" value="#ffffff"></label>
+<label class="inl"><input type="checkbox" id="eDbl"> Segundo borde</label><label for="eBc2">Color segundo borde<input id="eBc2" type="color" value="#d7ff1f"></label>
+<label class="inl"><input type="checkbox" id="eGrain" checked> Grano de impresión</label></div></section>
+<section class="pane" id="pCapas" hidden><h3>Capas</h3><p class="note">Arriba = al frente.</p><ul class="layers" id="layers"></ul></section>
+<section class="pane" id="pGuardar" hidden><p class="note">Exporta al ancho elegido en Exportar del Estudio, a 300 ppp, con fondo transparente.</p>
+<div class="row"><button class="btn go" id="edPng" type="button">Descargar PNG</button><button class="btn" id="edToSheet" type="button">Mandar a la hoja de impresión</button></div><p class="msg" id="msg5" role="status"></p>
+<div id="edFb" style="display:none;margin-top:10px"><p class="note">Mantén presionada la imagen y elige “Guardar imagen”:</p><img id="edFbImg" alt="Sticker para guardar" style="max-width:220px"></div></section>
+</div>
+<div class="stage">
+<div class="ctx" id="ctx"><span class="note" id="selName">Nada seleccionado</span>
+<label class="mini"><span class="lr">Tamaño<output id="oSs">100 %</output></span><input id="sS" type="range" min="5" max="400" value="100"></label>
+<label class="mini"><span class="lr">Giro<output id="oSr">0°</output></span><input id="sR" type="range" min="-180" max="180" value="0"></label>
+<label class="mini"><span class="lr">Opacidad<output id="oSo">100 %</output></span><input id="sO" type="range" min="10" max="100" value="100"></label>
+<label class="mini" id="cBd"><span class="lr">Borde del recorte<output id="oSb">0</output></span><input id="sB" type="range" min="0" max="8" step="0.5" value="0"></label>
+<label class="mini" id="cFx">Efecto<select id="sFx"><option value="none">Ninguno</option><option value="bw">Blanco y negro</option><option value="halftone">Halftone</option><option value="duo">Duotono</option><option value="neg">Negativo</option></select></label>
+<label class="mini" id="cCol">Color<input id="sCol" type="color" value="#ffffff"></label>
+<label class="mini" id="cTxt">Texto<input id="sText" type="text"></label>
+<div class="ctxbtns"><button class="btn" id="flipH" type="button">Voltear</button><button class="btn" id="up" type="button">Al frente</button><button class="btn" id="down" type="button">Atrás</button><button class="btn" id="dup" type="button">Duplicar</button><button class="btn" id="del" type="button">Eliminar</button></div></div>
+<div class="mat"><canvas id="ed" width="1000" height="1000" aria-label="Lienzo"></canvas>
+<div class="matinfo"><span id="edInfo">Modo: mover</span><span><button class="btn go" id="shuffle" type="button" style="min-height:34px">Barajar</button></span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band view" id="vector" hidden>
+<div class="viewhead"><h2 class="big">Vectori<span class="brush">zar</span></h2><p class="sub" style="margin:0">Convierte fotos, dibujos, logos o tus stickers en vector (SVG) que escala sin perder calidad.</p></div>
+<div class="wrap">
+<div class="vcmp"><figure><figcaption class="hand">antes</figcaption><img id="vIn" alt="Imagen original"></figure><figure><figcaption class="hand">vector ✦</figcaption><img id="vOut" alt="Resultado vectorizado"></figure></div>
+<div>
+<div class="drop" id="vDrop" tabindex="0" role="button"><b>Subir imagen</b><small>JPG, PNG o lo que quieras. Funciona mejor con colores definidos.</small></div><input id="vFile" type="file" accept="image/*" hidden>
+<div class="row"><button class="btn" id="vFromStudio" type="button">Usar el sticker del estudio</button><button class="btn" id="vFromCanvas" type="button">Usar el lienzo</button></div>
+<h3>Estilo de vector</h3>
+<div class="grid2">
+<label for="vPre">Modo<select id="vPre"><option value="ilus">Ilustración (8 colores)</option><option value="poster">Póster plano (4 colores)</option><option value="ink">Silueta a una tinta</option><option value="detalle">Detallado (16 colores)</option></select></label>
+<label id="vColL"><span class="lr">Colores<output></output></span><input id="vCol" type="range" min="2" max="24" value="8"></label>
+<label><span class="lr">Suavizado de curvas</span><input id="vEps" type="range" min=".4" max="4" step=".1" value="1.2"></label>
+<label class="inl"><input type="checkbox" id="vBg" checked> Quitar el color de fondo</label>
+<label id="vInkL" hidden for="vInk">Color de la tinta<input id="vInk" type="color" value="#17140f"></label>
+<label id="vThrL" hidden><span class="lr">Umbral de tinta</span><input id="vThr" type="range" min="30" max="220" value="110"></label>
+</div>
+<div class="row"><button class="btn go" id="vSvg" type="button">Descargar SVG</button><button class="btn" id="vLz" type="button">Al lienzo</button><button class="btn" id="vTray" type="button">A mi bandeja</button></div>
+<p class="msg" id="vMsg" role="status"></p>
+<p class="note">Para logos o trazos finos con máxima precisión también te lo puedo vectorizar desde el chat con Adobe.</p>
+</div></div>
+</section>
+
+<section class="band view" id="catalogo" hidden>
+<h2 class="big">Catálogo <span class="brush p">de diseños</span></h2>
+<p class="sub" id="catCount">Cada diseño se ve con tu foto. Tócalo para abrirlo en el estudio y editarlo.</p>
+<div class="chips" id="catFilter" style="margin-top:14px"></div>
+<div class="gal" id="gal"></div>
+<div class="row"><button class="btn" id="more" type="button">Ver más diseños</button></div>
+</section>
+
+<div class="view" id="imprimir" hidden><section class="band" id="lote">
+<h2 class="big">Producción <span class="brush">en lote</span></h2>
+<p class="sub">Sube muchas fotos, marca estilos y formas y se generan todas las combinaciones con los textos y colores del estudio. Toca cualquiera para editarla.</p>
+<div class="lotebar">
+<div class="drop" id="dropMany" tabindex="0" role="button"><b>Subir varias fotos</b><small id="manyCount">Ninguna foto cargada</small></div>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<fieldset><legend>Estilos</legend><div class="checks" id="ckT"></div></fieldset>
+<fieldset><legend>Formas</legend><div class="checks" id="ckS"></div></fieldset>
+<label class="inl"><input type="checkbox" id="useFile" checked> Usar el nombre de cada archivo como “Nombre”</label>
+<div class="row"><button class="btn" id="gen" type="button">Generar vista previa</button><button class="btn go" id="pdfAll" type="button">PDF para imprenta</button><button class="btn" id="zip" type="button">Descargar todo (.zip)</button><span class="note" id="combo"></span></div>
+<p class="msg" id="msg2" role="status"></p>
+</div>
+<div class="sheet" id="sheet"></div>
+</section>
+
+<section class="band" id="propios" style="border-top:1px solid var(--line)">
+<h2 class="big">Imprimir stickers <span class="brush y">que ya tienes</span></h2>
+<p class="sub">Sube stickers o diseños que tengas derecho a imprimir (tuyos, comprados con licencia o de uso libre) y se acomodan en hojas PDF con su línea de corte.</p>
+<div class="lotebar">
+<div class="drop" id="dropOwn" tabindex="0" role="button"><b>Subir archivos PNG o JPG</b><small id="ownCount">Ningún archivo cargado</small></div>
+<input id="ownFiles" type="file" accept="image/*" multiple hidden>
+<div class="grid2">
+<label for="ownCut">Forma de corte<select id="ownCut"><option value="silueta">Contorno del dibujo (PNG sin fondo)</option><option value="circle">Círculo</option><option value="square">Cuadrado redondeado</option><option value="oval">Óvalo</option></select></label>
+<label for="ownCopies">Copias de cada uno<input id="ownCopies" type="number" min="1" max="200" value="5"></label>
+<label><span class="lr">Borde blanco<output id="oOwnBd">2</output></span><input id="ownBd" type="range" min="0" max="8" step="0.5" value="2"></label>
+</div>
+<p class="note">El tamaño y la hoja se toman de la pestaña Exportar del estudio.</p>
+<div class="row"><button class="btn go" id="ownPdf" type="button">PDF para imprenta</button></div>
+<p class="msg" id="msg4" role="status"></p>
+</div>
+<div class="sheet" id="ownSheet"></div>
+</section>
+
+<section class="band" id="refs" style="padding-block:18px">
+<details><summary>Referencias de estilos (10) · Pinterest y Google</summary><div class="refs" id="refList"></div></details>
+</section></div>
+
+<div class="isheet" id="installSheet" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="ibox"><h3 id="installTitle">Instalar <span class="brush">la app</span></h3><p class="note" style="margin:0 0 6px">Tu celular no deja instalar con un solo toque desde aquí. Son dos pasos:</p><ol id="installList"></ol><div class="row" style="margin-top:10px"><input id="installUrl" type="text" readonly aria-label="Enlace de la app" style="flex:1;min-width:0"><button class="btn go" id="installCopy" type="button">Copiar enlace</button></div><button class="btn" id="installClose" type="button" style="margin-top:12px;width:100%">Listo</button></div></div>
+<button class="aiBtn" id="aiBtn" type="button" aria-expanded="false">✦ Pídele a la IA</button>
+<aside class="aiPanel" id="aiPanel" hidden aria-label="Asistente IA"><h3>Asistente <span class="brush">IA</span></h3><p class="note" style="margin:0 0 8px">Dime qué quieres y lo hago en la app: cambio diseños, textos, colores, tamaños, creo stickers o vectorizo.</p>
+<div class="aiLog" id="aiLog" aria-live="polite"></div>
+<div class="chips mini" id="aiSug"><button class="chip" type="button">Hazme un sticker redondo tipo etiqueta de vinilo</button><button class="chip" type="button">Ponle colores neón verde y azul</button><button class="chip" type="button">Crea 4 stickers de un tornamesa con alas</button><button class="chip" type="button">Vectoriza mi sticker</button></div>
+<form id="aiForm" class="row" style="margin-top:8px"><input id="aiIn" type="text" placeholder="Ej: cambia el texto de abajo por Campeón 2026" aria-label="Mensaje para la IA" style="flex:1"><button class="btn go" type="submit">Enviar</button><button class="btn" id="aiStop" type="button" hidden>Detener</button></form></aside>
+<button class="trayBtn" id="trayBtn" type="button" aria-expanded="false">Mi bandeja <b id="trayN">0</b></button>
+<aside class="tray" id="tray" hidden aria-label="Mi bandeja"><h3>Mi bandeja</h3><p class="note" style="margin:0">Todo lo que creas en cualquier sección queda aquí: recortes del lienzo, stickers de la IA y archivos para imprimir. Mándalos a donde quieras.</p><div class="tgrid" id="tgrid"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* App instalable (PWA): solo cuando se abre desde un hosting propio, no dentro de Claude */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.claude) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+
+</body>
+</html>

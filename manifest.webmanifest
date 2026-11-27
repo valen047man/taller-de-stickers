@@ -1,0 +1,18 @@
+{
+  "name": "Taller de stickers",
+  "short_name": "Stickers",
+  "description": "Crea stickers con fotos, recorta, vectoriza y exporta para imprimir.",
+  "lang": "es",
+  "start_url": "./index.html#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#efe9df",
+  "theme_color": "#17140f",
+  "categories": ["design", "photo", "productivity"],
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
