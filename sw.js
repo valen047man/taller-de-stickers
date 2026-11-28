@@ -1,6 +1,6 @@
 /* Taller de stickers — service worker (licencia MIT).
    Guarda la app para que abra sin internet. Las librerías y fuentes externas se guardan la primera vez que se usan. */
-const VERSION = 'tds-v2';
+const VERSION = 'tds-v3';
 const SHELL = ['./', './index.html', './css/estilos.css', './js/app.js', './manifest.webmanifest',
   './icons/icono-192.png', './icons/icono-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
