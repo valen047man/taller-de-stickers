@@ -331,22 +331,34 @@ function cutPts(sh,x,y,s){const N=1,P=[];const add=(px,py)=>P.push([x+px*s,y+py*
  else if(sh==='hex'){for(let k=0;k<6;k++){const t=Math.PI/3*k-Math.PI/2;add(.5+.5*Math.cos(t),.5+.5*Math.sin(t))}}
  else if(sh==='arch'){const x0=.12,x1=.88,rw=.38;add(x0,1);add(x0,rw);for(let k=0;k<=60;k++){const t=Math.PI+k/60*Math.PI;add(.5+rw*Math.cos(t),rw+rw*Math.sin(t))}add(x1,1)}
  return P}
+/* contorno vectorial de un dibujo: borde exterior de lo que no es transparente (o no es blanco), simplificado; puntos en fracción del lado */
+function traceOutline(cv,grow){const G=360,t=mk(G),g=t.getContext('2d');g.drawImage(cv,0,0,G,G);const d=g.getImageData(0,0,G,G).data;let tr=0;for(let i=3;i<d.length;i+=4)if(d[i]<20)tr++;const useA=tr>G*G*.02;
+ const M=new Uint8Array((G+2)*(G+2)),W=G+2;for(let y=0;y<G;y++)for(let x=0;x<G;x++){const i=(y*G+x)*4;const on=d[i+3]>40&&(d[i]<238||d[i+1]<238||d[i+2]<238);if(on)M[(y+1)*W+x+1]=1}
+ const r=Math.round((grow||0)*G);if(r>0){const src=M.slice();const off=[];for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r)off.push(dy*W+dx);for(let y=1;y<=G;y++)for(let x=1;x<=G;x++){const k=y*W+x;if(src[k])continue;for(const o of off){const q=k+o;if(q>0&&q<W*W&&src[q]){M[k]=1;break}}}}
+ for(let k=0;k<W;k++){M[k]=0;M[(W-1)*W+k]=0;M[k*W]=0;M[k*W+W-1]=0}
+ const out=new Uint8Array(W*W),st=[0];out[0]=1;while(st.length){const k=st.pop(),x=k%W,y=(k/W)|0;for(const n of[k-1,k+1,k-W,k+W]){const nx=n%W,ny=(n/W)|0;if(nx<0||ny<0||nx>=W||ny>=W||Math.abs(nx-x)+Math.abs(ny-y)!==1)continue;if(!out[n]&&!M[n]){out[n]=1;st.push(n)}}}
+ let start=-1;for(let k=0;k<W*W;k++)if(!out[k]&&(out[k-1]||out[k-W])){start=k;break}if(start<0)return null;
+ const solid=k=>k>=0&&k<W*W&&!out[k],dirs=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];let cx=start%W,cy=(start/W)|0,dir=6;const pts=[[cx,cy]];
+ for(let it=0;it<G*40;it++){let found=false;for(let j=0;j<8;j++){const dd=(dir+6+j)%8,nx=cx+dirs[dd][0],ny=cy+dirs[dd][1];if(solid(ny*W+nx)){cx=nx;cy=ny;dir=dd;found=true;break}}if(!found)break;if(cx===pts[0][0]&&cy===pts[0][1])break;pts.push([cx,cy])}
+ const rdp=(P,e)=>{if(P.length<3)return P;let mi=0,md=0;const[a,b]=[P[0],P[P.length-1]];for(let i=1;i<P.length-1;i++){const p=P[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,dd=Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;if(dd>md){md=dd;mi=i}}return md>e?rdp(P.slice(0,mi+1),e).slice(0,-1).concat(rdp(P.slice(mi),e)):[a,b]};
+ const h=Math.floor(pts.length/2),Q=rdp(pts.slice(0,h+1),.6).slice(0,-1).concat(rdp(pts.slice(h),.6));return Q.map(([x,y])=>[(x-1+.5)/G,(y-1+.5)/G])}
+let outline=null;
 function cutLine(doc,sh,x,y,s){doc.setDrawColor(255,0,255);doc.setLineWidth(.25);const m=s/2;
  if(sh==='circle')doc.circle(x+m,y+m,m,'S');else if(sh==='oval')doc.ellipse(x+m,y+m,s*.39,m,'S');
  else if(sh==='square')doc.roundedRect(x,y,s,s,s*.15,s*.15,'S');else if(sh==='card')doc.roundedRect(x,y+s*(1-CH)/2,s,s*CH,s*.045,s*.045,'S');
- else if(sh==='silueta')return;else{const P=cutPts(sh,x,y,s);const seg=P.slice(1).map((p,i)=>[p[0]-P[i][0],p[1]-P[i][1]]);doc.lines(seg,P[0][0],P[0][1],[1,1],'S',true)}}
+ else if(sh==='silueta'){const P=outline;if(!P||P.length<3)return;doc.lines(P.slice(1).map((p,i)=>[(p[0]-P[i][0])*s,(p[1]-P[i][1])*s]),x+P[0][0]*s,y+P[0][1]*s,[1,1],'S',true)}else{const P=cutPts(sh,x,y,s);const seg=P.slice(1).map((p,i)=>[p[0]-P[i][0],p[1]-P[i][1]]);doc.lines(seg,P[0][0],P[0][1],[1,1],'S',true)}}
 function stickerJPG(o,N,bleed,bmm,smm){const t=mk(N);render(t.getContext('2d'),N,o);const B=bleed&&o.shape!=='silueta'?Math.round(N*bmm/smm):0,M=N+2*B,out=mk(M),g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,M,M);if(B){const k=M/N*1.02;g.drawImage(t,(M-N*k)/2,(M-N*k)/2,N*k,N*k)}g.drawImage(t,B,B);return{url:out.toDataURL('image/jpeg',.93),b:B?bmm:0}}
 async function makePDF(list,msgEl){if(!window.jspdf){msgEl.textContent='No se pudo cargar el generador de PDF. Recarga la página.';return}
  const[W,H]=val('sheetSize').split('x').map(Number),s=cm()*10,bleed=$('bleed').checked,BL=2,g=Math.max(bleed?2*BL+1:2,+val('gap')||4),m=10;
  const cols=Math.floor((W-2*m+g)/(s+g)),rows=Math.floor((H-2*m+g)/(s+g));if(cols<1||rows<1){msgEl.textContent='El sticker no cabe en esa hoja: elige una hoja más grande o un tamaño menor.';return}
  const per=cols*rows,doc=new jspdf.jsPDF({unit:'mm',format:[W,H],orientation:W>H?'l':'p'}),N=px();const ox=(W-(cols*s+(cols-1)*g))/2,oy=(H-(rows*s+(rows-1)*g))/2;const cache=new Map();let sil=false;
  for(let i=0;i<list.length;i++){if(i&&i%per===0)doc.addPage([W,H],W>H?'l':'p');const k=i%per,x=ox+(k%cols)*(s+g),y=oy+Math.floor(k/cols)*(s+g),o=list[i],key=list[i].key;
-  let img=key&&cache.get(key);if(!img){img=stickerJPG(o,N,bleed,BL,s);if(key)cache.set(key,img)}
+  let img=key&&cache.get(key);if(!img){img=stickerJPG(o,N,bleed,BL,s);if(o.shape==='silueta'){const t=mk(N);render(t.getContext('2d'),N,o);img.outline=traceOutline(t,(+o.bd||0)/100)}if(key)cache.set(key,img)}outline=img.outline||null;
   doc.addImage(img.url,'JPEG',x-img.b,y-img.b,s+2*img.b,s+2*img.b,key||undefined,'FAST');cutLine(doc,o.shape,x,y,s);if(o.shape==='silueta')sil=true;
   if(k===0){const bdmm=Math.round((+o.bd||0)*s/100*10)/10;doc.setFontSize(6);doc.setTextColor(120);doc.text(`Corte final: ${String(cm()).replace('.',',')} cm exactos${bdmm?` (incluye borde de ${String(bdmm).replace('.',',')} mm)`:''} - magenta = linea de corte - imprimir al 100 %, sin ajustar a la pagina`,m,H-3);doc.setDrawColor(0);doc.setLineWidth(.2);doc.line(m,H-6.5,m+50,H-6.5);for(let t=0;t<=50;t+=10)doc.line(m+t,H-7.5,m+t,H-5.5);doc.text('control: 5 cm',m+52,H-5.8)}
   msgEl.textContent=`Armando PDF: ${i+1} de ${list.length}…`;if(i%4===3)await new Promise(r=>setTimeout(r))}
  const pages=Math.ceil(list.length/per),blob=doc.output('blob'),name=`hoja-stickers-${list.length}u-${String(cm()).replace('.',',')}cm.pdf`;
- if(await saveBlob(blob,name,msgEl)){msgEl.textContent+=` · ${pages} hoja${pages>1?'s':''}, ${per} por hoja.`+(sil?' Las siluetas van sin línea de corte: la imprenta las traza.':'');return}
+ if(await saveBlob(blob,name,msgEl)){msgEl.textContent+=` · ${pages} hoja${pages>1?'s':''}, ${per} por hoja.`+(sil?' Las siluetas llevan su línea de corte por el contorno del dibujo.':'');return}
  msgEl.textContent=`PDF listo (${pages} hoja${pages>1?'s':''}), pero esta vista no tiene permiso de descargas. Pídele a Claude que lo active.`}
 $('pdf1').addEventListener('click',()=>{const o=opts(),n=Math.max(1,Math.min(500,+val('copies')||1));makePDF(Array.from({length:n},()=>({...o,key:'one'})),$('msg3'))});
 $('pdfAll').addEventListener('click',()=>{const C=combos();if(!C.length){$('msg2').textContent='Sube fotos y marca al menos un estilo y una forma.';return}makePDF(C.map(x=>lotOpts(x)),$('msg2'))});

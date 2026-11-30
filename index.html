@@ -16,7 +16,7 @@
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Anton&family=Big+Shoulders+Display:wght@800;900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=6">
+<link rel="stylesheet" href="css/estilos.css?v=7">
 </head>
 <body>
 <nav class="topbar" aria-label="Secciones"><a class="brand" href="#inicio">Taller de <i>stickers</i></a><div class="links"><a href="#inicio">Inicio</a><a href="#lab">Crear con IA</a><a href="#estudio">Estudio</a><a href="#libre">Lienzo</a><a href="#vector">Vectorizar</a><a href="#catalogo">Catálogo</a><a href="#imprimir">Imprimir</a></div><button class="tag" id="installBtn" type="button">Instalar app</button></nav>
@@ -133,7 +133,7 @@
 
 <section class="pane" id="pExp" hidden>
 <div class="grid2">
-<label for="size">Tamaño<select id="size"><option value="5.8" selected>5,8 cm · centro del vinilo (cabe seguro en 6 cm)</option><option value="6">6 cm · exacto al centro del vinilo (justo)</option><option value="4">4 cm · pequeño</option><option value="4.5">4,5 cm · pequeño</option><option value="5">5 cm · pequeño</option><option value="7.5">7,5 cm · mediano</option><option value="9">9 cm · etiqueta vinilo 7"</option><option value="10">10 cm · etiqueta vinilo 12"</option><option value="custom">Personalizado…</option></select></label><small class="note" id="appVer" style="display:block;margin-top:-4px">Versión del 30 de noviembre · tamaño recomendado 5,8 cm</small>
+<label for="size">Tamaño<select id="size"><option value="5.8" selected>5,8 cm · centro del vinilo (cabe seguro en 6 cm)</option><option value="6">6 cm · exacto al centro del vinilo (justo)</option><option value="4">4 cm · pequeño</option><option value="4.5">4,5 cm · pequeño</option><option value="5">5 cm · pequeño</option><option value="7.5">7,5 cm · mediano</option><option value="9">9 cm · etiqueta vinilo 7"</option><option value="10">10 cm · etiqueta vinilo 12"</option><option value="custom">Personalizado…</option></select></label><small class="note" id="appVer" style="display:block;margin-top:-4px">Versión del 30 de noviembre (2) · tamaño recomendado 5,8 cm</small>
 <label for="cm" id="cmL" hidden>Ancho (cm)<input id="cm" type="number" min="2" max="40" step="0.5" value="10"></label>
 </div>
 <div class="row"><button class="btn go" id="dl" type="button">Descargar PNG 300 ppp</button><button class="btn" id="toLz" type="button">Llevar al lienzo</button><button class="btn" id="toPr" type="button">Agregar a imprimir</button></div>
@@ -296,7 +296,7 @@
 <aside class="tray" id="tray" hidden aria-label="Mi bandeja"><h3>Mi bandeja</h3><p class="note" style="margin:0">Todo lo que creas en cualquier sección queda aquí: recortes del lienzo, stickers de la IA y archivos para imprimir. Mándalos a donde quieras.</p><div class="tgrid" id="tgrid"></div></aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
 <script>
 /* App instalable (PWA): solo cuando se abre desde un hosting propio, no dentro de Claude */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.claude) {
