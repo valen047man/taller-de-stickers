@@ -281,7 +281,7 @@ function preflight(){const L=[],o=opts(),need=px();
  if(o.img){const eff=Math.min(o.img.naturalWidth,o.img.naturalHeight)/o.zoom;L.push(eff>=need*.95?['ok',`La foto alcanza para ${String(cm()).replace('.',',')} cm a 300 ppp.`]:['wa',`La foto da unos ${Math.round(eff/need*300)} ppp a este tamaño y zoom: puede verse borrosa. Usa la foto original o baja el zoom.`])}
  if(o.zoom<1&&o.shape!=='silueta')L.push(['wa','Con zoom menor a 100 % la foto no cubre toda la forma: el hueco sale en color acento.']);
  if(o.tr<-30)L.push(['wa','El texto alrededor quedó muy cerca del borde: podría cortarse.']);else L.push(['ok','Los textos están dentro de la zona segura.']);
- if(cm()>+val('free'))L.push(['wa',`Mide más que la zona libre del vinilo (${val('free').replace('.',',')} cm): tapará surcos.`]);else L.push(['ok','Cabe en el centro libre del vinilo acrílico.']);
+ {const f=+val('free'),sob=Math.round((f-cm())*10/2*10)/10;if(cm()>f)L.push(['wa',`Mide más que la zona libre del vinilo (${val('free').replace('.',',')} cm): tapará surcos.`]);else if(sob<1)L.push(['wa',`Queda muy justo: solo ${String(sob).replace('.',',')} mm de margen por lado. Si el corte se corre, puede tocar un surco. Usa 5,8 cm.`]);else L.push(['ok',`Cabe en el centro libre del vinilo con ${String(sob).replace('.',',')} mm de margen por lado.`])}
  if(o.shape==='silueta')L.push(['wa','Silueta: el PDF va sin línea de corte; la imprenta traza el contorno.']);else L.push(['ok','Línea de corte vectorial incluida en el PDF.']);
  $('preflight').innerHTML=L.map(([k,t])=>`<li><span class="${k}">${k==='ok'?'✓':'!'}</span>${esc(t)}</li>`).join('')}
 /* ---------- lote */
