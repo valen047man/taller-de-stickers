@@ -1,6 +1,6 @@
 /* Taller de stickers — service worker (licencia MIT).
    Guarda la app para que abra sin internet. Las librerías y fuentes externas se guardan la primera vez que se usan. */
-const VERSION = 'tds-v5';
+const VERSION = 'tds-v6';
 const SHELL = ['./', './index.html', './css/estilos.css', './js/app.js', './manifest.webmanifest',
   './icons/icono-192.png', './icons/icono-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -17,8 +17,8 @@ self.addEventListener('fetch', e => {
   const own = url.origin === self.location.origin;
   if (own) {
     // la app: primero red (para recibir cambios), si no hay internet, lo guardado
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(k => k.put(req, c)); return r; })
-      .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(VERSION).then(k => k.put(req, c)); return r; })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
   } else {
     // librerías y fuentes: primero lo guardado
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const c = r.clone(); caches.open(VERSION).then(k => k.put(req, c)); return r; })));
